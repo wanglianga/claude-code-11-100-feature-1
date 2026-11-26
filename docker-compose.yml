@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ccdev
+      POSTGRES_PASSWORD: ccdev
+      POSTGRES_DB: cutplan
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ccdev -d cutplan"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "5432:5432"
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      CUTPLAN_DATABASE_URL: postgresql+asyncpg://ccdev:ccdev@db:5432/cutplan
+      CUTPLAN_JWT_SECRET: change-me-in-production
+      CUTPLAN_AUTO_SEED: "1"
+      CUTPLAN_KERF_MM: "5"
+      CUTPLAN_REMNANT_MIN_MM: "1000"
+      CUTPLAN_REUSE_EXTRA_ALLOWANCE_MM: "2000"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/.venv
+**/.npm-cache
+.git
+*.pyc
+__pycache__
+.pytest_cache

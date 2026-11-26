@@ -1,0 +1,7 @@
+{
+  "name": "cutplan-ui-checks",
+  "private": true,
+  "type": "module",
+  "scripts": { "flow": "node flow.mjs" },
+  "dependencies": { "playwright": "^1.49.1" }
+}
