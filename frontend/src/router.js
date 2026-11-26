@@ -23,6 +23,14 @@ const routes = [
     meta: { title: '物理库存' } },
   { path: '/simulator', name: 'simulator', component: () => import('./views/SimulatorView.vue'),
     meta: { title: '扫码/锯切模拟端' } },
+  { path: '/walls', name: 'walls', component: () => import('./views/WallsView.vue'),
+    meta: { title: '墙面铺装' } },
+  { path: '/walls/:id', name: 'wall-design', component: () => import('./views/WallDesignView.vue'),
+    meta: { title: '墙面绘制与排版' } },
+  { path: '/walls/:id/approve', name: 'wall-approve', component: () => import('./views/WallApproveView.vue'),
+    meta: { title: '批准加工' } },
+  { path: '/walls/:id/install', name: 'wall-install', component: () => import('./views/WallInstallView.vue'),
+    meta: { title: '按位交付与签收' } },
 ]
 
 const router = createRouter({ history: createWebHistory(), routes })

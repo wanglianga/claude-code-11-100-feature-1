@@ -65,6 +65,9 @@ export const ROLE_LABELS = {
   picker: '领料员',
   cutter: '锯切员',
   inspector: '余料验收员',
+  designer: '墙面设计员',
+  installer: '安装负责人',
+  site: '现场安装员',
 }
 
 export const ROLE_HOME = {
@@ -72,6 +75,9 @@ export const ROLE_HOME = {
   picker: '/picking',
   cutter: '/cutting',
   inspector: '/remnants',
+  designer: '/walls',
+  installer: '/walls',
+  site: '/walls',
 }
 
 export const BAR_STATUS = {
@@ -111,6 +117,33 @@ export const PICK_STATUS = {
   confirmed: { label: '已锁定原材', cls: 'blue' },
   cancelled: { label: '已取消', cls: 'gray' },
 }
+
+export const WALL_STATUS = {
+  design: { label: '设计中', cls: 'gray' },
+  approved: { label: '已批准·待加工', cls: 'blue' },
+  installing: { label: '安装中', cls: 'amber' },
+  completed: { label: '已完成', cls: 'green' },
+}
+
+export const SCHEME_STATUS = {
+  draft: { label: '草稿', cls: 'gray' },
+  approved: { label: '当前生效', cls: 'green' },
+  superseded: { label: '已被替代', cls: 'gray' },
+}
+
+export const PANEL_STATUS = {
+  pending: { label: '待加工', cls: 'gray' },
+  cut: { label: '已裁出', cls: 'blue' },
+  issued: { label: '已出件', cls: 'amber' },
+  installed: { label: '已签收', cls: 'green' },
+  surplus: { label: '余件', cls: 'gray' },
+  missing: { label: '现场报缺', cls: 'red' },
+}
+
+export const GRAIN_LABELS = { vertical: '竖向', horizontal: '横向', none: '无纹理' }
+
+export const fmtArea = (mm2) =>
+  mm2 === null || mm2 === undefined ? '—' : `${(mm2 / 1e6).toFixed(3)} m²`
 
 export const fmt = (n) => (n === null || n === undefined ? '—' : new Intl.NumberFormat('zh-CN').format(n))
 export const mm = (n) => (n === null || n === undefined ? '—' : `${fmt(n)} mm`)

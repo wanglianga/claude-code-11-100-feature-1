@@ -11,10 +11,13 @@ const form = reactive({ username: '', password: '' })
 const error = ref('')
 
 const demo = [
+  { u: 'designer', p: 'designer123', name: '墙面设计员·林工', role: '墙面绘制 / 板列与开口编辑' },
+  { u: 'installer', p: 'installer123', name: '安装负责人·赵工', role: '批准加工 / 修订再确认' },
+  { u: 'site', p: 'site123', name: '现场安装员·小孙', role: '按位扫码签收' },
   { u: 'planner', p: 'planner123', name: '项目负责人·李工', role: '需求录入 / 排料比较 / 项目签收' },
-  { u: 'picker', p: 'picker123', name: '领料员·王师傅', role: '扫码领料 / 锁定物理原材' },
+  { u: 'picker', p: 'picker123', name: '领料员·王师傅', role: '扫码领料 / 墙面按单出件' },
   { u: 'picker2', p: 'picker123', name: '领料员·赵师傅', role: '第二领料员（并发演示）' },
-  { u: 'cutter', p: 'cutter123', name: '锯切员·陈师傅', role: '开切 / 分刀报工 / 余料登记' },
+  { u: 'cutter', p: 'cutter123', name: '锯切员·陈师傅', role: '开切 / 分刀报工 / 裁板报工' },
   { u: 'inspector', p: 'inspector123', name: '余料验收员·周工', role: '余料实测 / 可回用判定' },
 ]
 

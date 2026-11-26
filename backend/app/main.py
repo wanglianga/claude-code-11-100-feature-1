@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .db import init_models
-from .routers import api
+from .routers import api, walls as walls_router
 from .seed import seed_if_empty
 
 STATIC_DIR = Path(os.getenv("CUTPLAN_STATIC_DIR", Path(__file__).resolve().parents[2] / "frontend" / "dist"))
@@ -36,6 +36,8 @@ app.add_middleware(
 )
 
 app.include_router(api.router)
+app.include_router(walls_router.router)
+app.include_router(walls_router.panel_router)
 
 
 @app.get("/api/health")
@@ -61,9 +63,12 @@ async def meta():
         ],
         "roles": {
             "planner": "项目负责人/工艺员：需求录入、排料比较、方案批准、项目签收",
-            "picker": "领料员：扫码领料、确认锁定物理原材、退单",
-            "cutter": "锯切员：开切、分刀报工、结束并登记余料",
+            "picker": "领料员：扫码领料、确认锁定物理原材、退单；仓库按位置清单出件",
+            "cutter": "锯切员：开切、分刀报工、结束并登记余料；饰面板裁切报工",
             "inspector": "余料验收员：实测余料并决定是否取得可回用编号",
+            "designer": "墙面设计员：绘制墙面、编辑板列与开口、维护插座禁缝区",
+            "installer": "安装负责人：批准加工、墙面修订再确认、现场缺件处理",
+            "site": "现场安装员：按位扫码签收",
         },
     }
 

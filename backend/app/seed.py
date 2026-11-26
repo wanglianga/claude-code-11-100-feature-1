@@ -4,7 +4,15 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from .db import SessionLocal
-from .models import Bar, BarStatus, User
+from .models import (
+    Bar,
+    BarStatus,
+    PanelBoard,
+    PanelBoardStatus,
+    User,
+    Wall,
+    WallScheme,
+)
 from .security import hash_password
 
 DEMO_USERS = [
@@ -13,6 +21,9 @@ DEMO_USERS = [
     ("picker2", "领料员·赵师傅", "picker", "picker123"),
     ("cutter", "锯切员·陈师傅", "cutter", "cutter123"),
     ("inspector", "余料验收员·周工", "inspector", "inspector123"),
+    ("designer", "墙面设计员·林工", "designer", "designer123"),
+    ("installer", "安装负责人·赵工", "installer", "installer123"),
+    ("site", "现场安装员·小孙", "site", "site123"),
 ]
 
 # tag, material, grade, nominal, measured, defect zones, location, note
@@ -51,6 +62,34 @@ DEMO_BARS = [
     ("Y-A-6061-01", "6061铝管", "A", 6000, 6000, [], "L-01-01", "其他材质，排料不得混用"),
 ]
 
+# 再生饰面板库存（虚构）：1200x2400、纹理竖向
+DEMO_PANEL_BOARDS = [
+    (f"PB-1200x2400-{i:02d}", "再生木饰面板", 1200, 2400, "vertical", f"B-01-{i:02d}", "例题板料")
+    for i in range(1, 11)
+] + [
+    ("PB-NOGRAIN-01", "再生素面板", 1200, 2400, "none", "B-02-01", "无纹理板，仅可用于无纹理墙面"),
+    ("PB-NOGRAIN-02", "再生素面板", 1200, 2400, "none", "B-02-02", "无纹理板，仅可用于无纹理墙面"),
+]
+
+# 演示墙面（题目算例）：净 5000x2400，边条 >=400，纹理竖向
+DEMO_WALL = {
+    "code": "W-101",
+    "name": "样板间西墙",
+    "project": "滨江样板间",
+    "net_width_mm": 5000,
+    "net_height_mm": 2400,
+    "board_width_mm": 1200,
+    "board_height_mm": 2400,
+    "grain": "vertical",
+    "edge_min_mm": 400,
+    # 窗洞横跨整板方案的第 2/3/4 列，用于演示跨列开口各自求差
+    "openings": [
+        {"id": "O1", "label": "窗洞", "x": 1700, "y": 700, "w": 1500, "h": 1000},
+    ],
+    # 插座禁缝区留空：演示流程中随后在横向 2000mm 处加入宽 100mm 的禁缝区
+    "socket_zones": [],
+}
+
 
 async def seed_if_empty() -> None:
     async with SessionLocal() as db:
@@ -81,6 +120,45 @@ async def seed_if_empty() -> None:
                     status=BarStatus.AVAILABLE,
                     note=note,
                 )
+            )
+        existing_boards = set((await db.scalars(select(PanelBoard.tag))).all())
+        for tag, material, w, h, grain, loc, note in DEMO_PANEL_BOARDS:
+            if tag in existing_boards:
+                continue
+            db.add(
+                PanelBoard(
+                    tag=tag,
+                    material=material,
+                    width_mm=w,
+                    height_mm=h,
+                    grain=grain,
+                    location=loc,
+                    status=PanelBoardStatus.AVAILABLE,
+                    note=note,
+                )
+            )
+        wall = await db.scalar(select(Wall).where(Wall.code == DEMO_WALL["code"]))
+        if wall is None:
+            wall = Wall(**DEMO_WALL, version=1)
+            db.add(wall)
+            await db.flush()
+            db.add_all(
+                [
+                    WallScheme(
+                        wall_id=wall.id,
+                        label="方案A · 均匀分缝（5×1000）",
+                        strategy="uniform",
+                        columns=[1000, 1000, 1000, 1000, 1000],
+                        wall_version=1,
+                    ),
+                    WallScheme(
+                        wall_id=wall.id,
+                        label="方案B · 整板居中对称边条（700/1200×3/700）",
+                        strategy="full_board",
+                        columns=[700, 1200, 1200, 1200, 700],
+                        wall_version=1,
+                    ),
+                ]
             )
         await db.commit()
 

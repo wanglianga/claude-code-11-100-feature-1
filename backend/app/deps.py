@@ -32,6 +32,9 @@ ROLE_NAMES = {
     "picker": "领料员",
     "cutter": "锯切员",
     "inspector": "余料验收员",
+    "designer": "墙面设计员",
+    "installer": "安装负责人",
+    "site": "现场安装员",
 }
 
 

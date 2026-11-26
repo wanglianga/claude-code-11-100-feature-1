@@ -19,6 +19,9 @@ const nav = computed(() => {
   if (role === 'picker') items.push({ to: '/picking', label: '领料扫码', dot: true })
   if (role === 'cutter') items.push({ to: '/cutting', label: '分刀报工', dot: true })
   if (role === 'inspector') items.push({ to: '/remnants', label: '余料验收', dot: true })
+  if (['designer', 'installer', 'site', 'picker', 'cutter'].includes(role)) {
+    items.push({ to: '/walls', label: '墙面铺装与交付', dot: true })
+  }
   items.push({ to: '/inventory', label: '物理库存', dot: true })
   items.push({ to: '/simulator', label: '扫码/锯切模拟端', dot: true })
   return items
